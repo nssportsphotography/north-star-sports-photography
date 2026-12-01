@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Curling Photography | North Star Sports Photography</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+   <header class="site-header">
+
+    <a href="index.html" class="logo-link">
+        <img src="images/logo.jpg"
+             alt="North Star Sports Photography"
+             class="logo">
+    </a>
+
+    <nav class="main-nav">
+
+        <a href="index.html">Home</a>
+
+        <div class="nav-dropdown">
+<a href="portfolio.html">Portfolio</a>
+            <div class="dropdown-menu">
+                <a href="hockey.html">Hockey</a>
+                <a href="mtb.html">Mountain Biking</a>
+                <a href="lacrosse.html">Lacrosse</a>
+                <a href="curling.html">Curling</a>
+                <a href="Wrestling.html">Wrestling</a>
+                <a href="soccer.html">Soccer</a>
+            </div>
+        </div>
+
+        <div class="nav-dropdown">
+            <a href="#">Services</a>
+
+            <div class="dropdown-menu">
+                <a href="athlete-coverage.html">Individual Athlete Coverage</a>
+                <a href="team-coverage.html">Team Coverages</a>
+                <a href="event-coverage.html">Event Coverage</a>
+                
+            </div>
+        </div>
+
+       <a href="pricing.html">Pricing</a>
+        <a href="about.html">ABOUT</a>
+        <a href="contact.html">Contact</a>
+<a href="purchase.html">Purchase Your Photos</a>
+        <a href="https://www.instagram.com/northstarsportsphotography/" target="_blank" rel="noopener noreferrer">Instagram</a>
+
+    </nav>
+
+</header>
+
+    <main>
+
+        <section class="sport-gallery-page">
+
+    <div class="sport-gallery-heading">
+        <p class="sport-gallery-kicker">North Star Sports Photography</p>
+        <h1>Curling</h1>
+        <p class="sport-gallery-intro">
+            A collection of curling action, emotion and moments captured on the ice.
+        </p>
+    </div>
+
+
+<div class="album-grid">
+
+    <a href="2026-st-paul-cash.html" class="album-card">
+        <img src="images/Curling/2026-st-paul-cash/stpaulcashphoto.jpg"
+             alt="2026 St. Paul Cash curling album cover">
+
+        <div class="album-card-info">
+            <h2>2026 St. Paul Cash</h2>
+            <p>St. Paul, MN</p>
+            <p>View Gallery</p>
+        </div>
+    </a>
+
+    <a href="2026-ck-cup.html" class="album-card">
+       <img src="images/Curling/2026-ck-cup/ckcupphoto.jpg"
+             alt="2026 CK Cup curling album cover">
+
+        <div class="album-card-info">
+            <h2>2026 CK Cup</h2>
+            <p>Duluth, MN</p>
+            <p>View Gallery</p>
+        </div>
+    </a>
+
+</div>
+
+
+</section>
+<div class="lightbox" id="lightbox">
+
+    <button class="lightbox-close" id="lightbox-close">&times;</button>
+
+    <button class="lightbox-prev" id="lightbox-prev">&#10094;</button>
+
+    <img id="lightbox-image" src="" alt="Expanded hockey photo">
+
+    <button class="lightbox-next" id="lightbox-next">&#10095;</button>
+
+</div>
+
+</main>
+
+    <footer>
+        <p>© 2026 North Star Sports Photography</p>
+    </footer>
+<script>
+    const galleryImages = document.querySelectorAll('.sport-gallery-grid img');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightbox-image');
+    const closeButton = document.getElementById('lightbox-close');
+    const prevButton = document.getElementById('lightbox-prev');
+    const nextButton = document.getElementById('lightbox-next');
+
+    let currentIndex = 0;
+
+    function showImage(index) {
+        currentIndex = index;
+        lightboxImage.src = galleryImages[currentIndex].src;
+        lightbox.classList.add('active');
+    }
+
+    galleryImages.forEach((image, index) => {
+        image.addEventListener('click', () => {
+            showImage(index);
+        });
+    });
+
+    closeButton.addEventListener('click', () => {
+        lightbox.classList.remove('active');
+    });
+
+    prevButton.addEventListener('click', () => {
+        currentIndex =
+            (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+        lightboxImage.src = galleryImages[currentIndex].src;
+    });
+
+    nextButton.addEventListener('click', () => {
+        currentIndex =
+            (currentIndex + 1) % galleryImages.length;
+        lightboxImage.src = galleryImages[currentIndex].src;
+    });
+
+    lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) {
+            lightbox.classList.remove('active');
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (!lightbox.classList.contains('active')) return;
+
+        if (event.key === 'Escape') {
+            lightbox.classList.remove('active');
+        }
+
+        if (event.key === 'ArrowLeft') {
+            prevButton.click();
+        }
+
+        if (event.key === 'ArrowRight') {
+            nextButton.click();
+        }
+    });
+</script>
+</body>
+
+</html>
