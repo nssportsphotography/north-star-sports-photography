@@ -1316,13 +1316,13 @@ background-position: -15% center;
 }
 
 .portfolio-mtb {
-    background-image: url("images/mtb/twinmtbcolorado26/twinmtbco.jpg");
+    background-image: url("images/mtb/twinmtbco.jpg");
     background-size: cover;
     background-position: center 25%;
 }
 
 .portfolio-lacrosse {
-    background-image: url("images/lacrosse/2026macwestfield,in/DSC_7264.jpg");
+    background-image: url("images/Lacrosse/DSC_7264.jpg");
     background-size: cover;
     background-position: center;
 }
@@ -1880,8 +1880,425 @@ body:has(.athlete-coverage-description) .athlete-coverage-description {
         to bottom,
         rgba(0, 0, 0, 0.1),
         rgba(0, 0, 0, 0.65)
-    ), url("images/Curling/curling.jpg");
+    ), url("images/Curling/gallery/CKCupphoto.jpg");
 
     background-size: cover;
     background-position: center;
+}
+
+/* ========================================
+   SPORT PORTFOLIO MASONRY GALLERY
+======================================== */
+
+.sport-gallery {
+    column-count: 3;
+    column-gap: 16px;
+    width: 100%;
+}
+
+.sport-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 16px;
+    border-radius: 4px;
+    break-inside: avoid;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.sport-gallery img:hover {
+    opacity: 0.85;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .sport-gallery {
+        column-count: 2;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .sport-gallery {
+        column-count: 1;
+    }
+}
+
+
+/* ========================================
+   MOBILE NAVIGATION
+======================================== */
+
+.mobile-menu-toggle {
+    display: none;
+}
+
+@media (max-width: 1100px) {
+
+    .site-header {
+        padding: 12px 20px;
+        flex-wrap: wrap;
+        position: relative;
+    }
+
+    .site-header .logo {
+        width: 85px;
+        height: auto;
+    }
+
+    .mobile-menu-toggle {
+        display: block;
+        background: transparent;
+        color: #f4c430;
+        border: 1px solid #f4c430;
+        border-radius: 4px;
+        font-size: 28px;
+        padding: 8px 14px;
+        cursor: pointer;
+    }
+
+    .site-header:has(.mobile-menu-toggle) .main-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding-top: 15px;
+    }
+
+    .site-header:has(.mobile-menu-toggle) .main-nav.active {
+        display: flex;
+    }
+
+    .main-nav > a,
+    .nav-dropdown > a {
+        display: block;
+        padding: 14px 10px;
+        font-size: 15px;
+        border-bottom: 1px solid #333;
+    }
+
+    .main-nav .dropdown-menu {
+        position: static;
+        transform: none;
+        min-width: 0;
+        width: 100%;
+        opacity: 1;
+        visibility: visible;
+        display: none;
+        border: none;
+        padding: 0 0 0 15px;
+    }
+
+    .main-nav .nav-dropdown.open .dropdown-menu {
+        display: block;
+    }
+
+    .dropdown-menu a {
+        font-size: 14px;
+        padding: 12px;
+        white-space: normal;
+    }
+}
+
+
+/* ========================================
+   MOBILE HOMEPAGE HERO
+======================================== */
+
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: 620px;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        align-items: center;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.15) 0%,
+            rgba(0, 0, 0, 0.55) 45%,
+            rgba(0, 0, 0, 0.85) 100%
+        );
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 50px 20px;
+    }
+
+    .hero-kicker {
+        font-size: 12px;
+        letter-spacing: 2px;
+        margin-bottom: 16px;
+    }
+
+    .hero h1 {
+        font-size: clamp(28px, 8.5vw, 60px);
+        line-height: 1.05;
+        letter-spacing: -1px;
+        margin-bottom: 20px;
+        overflow-wrap: break-word;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .hero-button {
+        padding: 15px 22px;
+        font-size: 12px;
+        text-align: center;
+        max-width: 100%;
+    }
+}
+
+/* MOBILE SERVICE PAGE LAYOUT */
+
+@media (max-width: 768px) {
+
+    .team-photo-left {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        height: auto;
+        padding: 20px;
+    }
+
+    .team-photo-left img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .sport-gallery-heading,
+    .athlete-coverage-description {
+        position: relative;
+        left: auto;
+        right: auto;
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+    }
+
+    .sport-gallery-heading h1 {
+        font-size: clamp(28px, 8vw, 42px);
+        line-height: 1.1;
+        overflow-wrap: break-word;
+    }
+
+    .athlete-coverage-description p {
+        font-size: 17px;
+        line-height: 1.7;
+    }
+
+    .team-photo-under-text {
+        width: 100%;
+        margin-top: 30px;
+    }
+
+    .team-photo-under-text img {
+        width: 100%;
+        height: auto;
+    }
+
+}
+
+/* MOBILE TEAM COVERAGE TEXT WIDTH */
+
+@media (max-width: 768px) {
+
+    .team-photo-left + .sport-gallery-page {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 25px 20px 40px !important;
+    }
+
+    .team-photo-left + .sport-gallery-page .sport-gallery-heading,
+    .team-photo-left + .sport-gallery-page .athlete-coverage-description {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .team-photo-left + .sport-gallery-page .athlete-coverage-description p {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+}
+
+/* MOBILE INDIVIDUAL ATHLETE COVERAGE */
+
+@media (max-width: 768px) {
+
+    .sport-gallery-page:has(.athlete-photo-one) {
+        display: block;
+        width: 100%;
+        padding: 30px 20px 50px;
+        min-height: auto;
+        box-sizing: border-box;
+    }
+
+    .sport-gallery-page:has(.athlete-photo-one) .sport-gallery-heading {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 0 25px;
+        padding: 0;
+    }
+
+    .sport-gallery-page:has(.athlete-photo-one) h1 {
+        font-size: clamp(28px, 8vw, 40px);
+        line-height: 1.1;
+        overflow-wrap: normal;
+    }
+
+    .sport-gallery-page:has(.athlete-photo-one) .athlete-coverage-description {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 0 30px;
+        padding: 0;
+        font-size: 17px;
+        line-height: 1.7;
+    }
+
+    .athlete-photo.athlete-photo-one {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        margin: 25px 0 0;
+        transform: none;
+    }
+
+    .athlete-photo-one img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+}
+/* MOBILE CONTACT PAGE */
+
+@media (max-width: 768px) {
+
+    main:has(.contact-photo-collage) {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    main:has(.contact-photo-collage) .sport-gallery-page {
+        order: 1;
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 30px 20px;
+        box-sizing: border-box;
+    }
+
+    main:has(.contact-photo-collage) .sport-gallery-heading {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 0 25px;
+        padding: 0;
+    }
+
+    main:has(.contact-photo-collage) h1 {
+        font-size: clamp(28px, 8vw, 40px);
+        line-height: 1.1;
+        overflow-wrap: normal;
+    }
+
+    main:has(.contact-photo-collage) .athlete-coverage-description {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        font-size: 17px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    main:has(.contact-photo-collage) .athlete-coverage-description p {
+        margin-bottom: 20px;
+    }
+
+    main:has(.contact-photo-collage) .pricing-email-button {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 18px 20px;
+        text-align: center;
+    }
+
+    .contact-photo-collage {
+        order: 2;
+        position: static;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 0 20px 40px;
+        gap: 15px;
+        transform: none;
+        box-sizing: border-box;
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+
+    .contact-photo-collage img {
+        position: static;
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+        transform: none;
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+}
+/* MOBILE SPORTS GALLERY LAYOUT */
+
+@media (max-width: 768px) {
+
+    .sport-gallery-grid {
+        display: block !important;
+        columns: 3 !important;
+        column-gap: 14px;
+    }
+
+    .sport-gallery-grid img {
+        width: 100%;
+        height: auto;
+        display: block;
+        margin-bottom: 14px;
+        break-inside: avoid;
+        border-radius: 4px;
+    }
+
 }
